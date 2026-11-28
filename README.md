@@ -1,64 +1,116 @@
+# Student Registration System – Frontend
 
-# Student Registration System
+A web-based student registration application developed using **Next.js**, integrated with a **FastAPI backend** and **PostgreSQL database**.
 
 ## Project Overview
-A web-based application developed to register students and manage their details using Next.js, FastAPI, and PostgreSQL.
+
+The application allows users to register students, validate their information, and view registered student records.
 
 ## Technologies Used
-- Frontend: Next.js
-- Backend: FastAPI
-- Database: PostgreSQL
-- API Documentation: Swagger UI
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- FastAPI
+- PostgreSQL
+- Swagger UI
 
 ## Features
+
 - Student Registration Form
 - Personal and Academic Information
-- Form Validation
+- Frontend Form Validation
+- Backend Data Validation
 - Email and Mobile Number Duplicate Checking
+- State and City Selection
 - Registered Students List
 - Total Registered Students Count
 - Backend API Integration
-- Swagger UI for API Testing
+- Interactive API Documentation using Swagger UI
 
 ## Project Structure
-- frontend - Next.js application
-- backend - FastAPI application
-- database - Database-related files
+
+```text
+student-registration-frontend/
+├── app/
+│   ├── page.tsx
+│   ├── student/
+│   │   └── register/
+│   │       └── page.tsx
+│   └── students/
+│       └── page.tsx
+├── public/
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
 ## How to Run the Project
 
-### Backend Setup
+### Prerequisites
+
+- Node.js and npm
+- Python
+- PostgreSQL
+
+### 1. Backend Setup
+
 1. Open the backend folder.
-2. Activate the virtual environment:
+2. Create and activate a Python virtual environment.
+3. Install the required dependencies:
 
-```bash
-.\venv\Scripts\Activate.ps1
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-3. Start the backend:
+4. Configure the PostgreSQL database connection in the `.env` file.
+5. Start the backend server:
 
-```bash
-python -m uvicorn main:app --reload
-```
+   ```bash
+   python -m uvicorn main:app --reload
+   ```
 
-Backend: http://127.0.0.1:8000
+Backend URL: `http://127.0.0.1:8000`
 
-Swagger UI: http://127.0.0.1:8000/docs
+Swagger UI: `http://127.0.0.1:8000/docs`
 
-### Frontend Setup
+### 2. Frontend Setup
+
 1. Open the frontend folder.
-2. Install dependencies:
+2. Install the dependencies:
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-3. Start the frontend:
+3. Create a `.env.local` file in the frontend root directory and configure the backend API URL:
 
-```bash
-npm run dev
-```
+   ```env
+   NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+   ```
 
-Frontend: http://localhost:3000
+4. Start the frontend development server:
 
-Registered Students: http://localhost:3000/students
+   ```bash
+   npm run dev
+   ```
+
+Frontend URL: `http://localhost:3000`
+
+Student Registration: `http://localhost:3000/student/register`
+
+Registered Students: `http://localhost:3000/students`
+
+## API Integration
+
+The frontend communicates with the FastAPI backend using the following endpoints:
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/students` | Register a student |
+| GET | `/api/students` | Retrieve registered students |
+
+## Author
+
+Sherlin S R
