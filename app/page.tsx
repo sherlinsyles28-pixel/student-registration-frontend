@@ -436,7 +436,7 @@ async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
                   value={form.date_of_birth}
                   onChange={handleChange}
                   required
-                  max="2026-11-09"
+                 max={new Date().toISOString().split("T")[0]}
                 />
               </div>
 
